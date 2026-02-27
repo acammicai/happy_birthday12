@@ -1,189 +1,155 @@
-<!DOCTYPE html>
+    
+        <!DOCTYPE html>
 <html>
 <head>
-<title>Happy Birthday Friend 🌌🎉</title>
-<style>
-body {
-    margin:0;
-    padding:0;
-    overflow:hidden;
-    background:black;
-    font-family: Arial, sans-serif;
-    color:white;
-    height:100vh;
-    width:100vw;
-    position:relative;
-}
+    <title>For Damia ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff4d6d, #ff758f);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
 
-/* Canvas for stars & fireworks */
-canvas {
-    position:fixed;
-    top:0;
-    left:0;
-    z-index:0;
-    pointer-events:none;
-}
+        .container {
+            text-align: center;
+            background: #fff0f3;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 320px;
+            animation: fadeIn 1s ease forwards;
+        }
 
-/* Glowing text */
-h1 {
-    font-size:55px;
-    animation: glow 2s ease-in-out infinite alternate;
-    position: relative;
-}
+        h2 {
+            color: #c9184a;
+        }
 
-@keyframes glow {
-    from { text-shadow: 0 0 10px #fff; }
-    to { text-shadow: 0 0 30px #ff69b4; }
-}
+        p {
+            color: #800f2f;
+        }
 
-/* Button styling */
-button {
-    margin-top:20px;
-    padding:12px 25px;
-    font-size:18px;
-    border:none;
-    border-radius:20px;
-    cursor:pointer;
-    background:#ff69b4;
-    color:white;
-    transition:0.3s;
-}
-button:hover { transform:scale(1.1); }
+        button {
+            padding: 10px 25px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 20px;
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-/* Centered container */
-div.container {
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform: translate(-50%, -50%);
-    z-index:10;
-    text-align:center;
-}
+        button:hover {
+            background-color: #c9184a;
+            transform: scale(1.1);
+        }
 
-/* Love emoji animation */
-.love {
-    position:absolute;
-    font-size:25px;
-    animation: floatUp linear infinite;
-}
+        input {
+            padding: 10px;
+            width: 80%;
+            border-radius: 20px;
+            border: 1px solid #ff8fa3;
+            margin-top: 15px;
+            text-align: center;
+            outline: none;
+        }
 
-@keyframes floatUp {
-    from { transform: translateY(100vh) scale(1); opacity:1; }
-    to { transform: translateY(-50px) scale(1.5); opacity:0; }
-}
-</style>
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Big Birthday Animation */
+        .birthday-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ffccd5, 0 0 30px #ff4d6d;
+            animation: pop 1s ease forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: #fff;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(1); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>✨ Happy Birthday Friend ✨</h1>
-    <button onclick="startCelebration()">Start Celebration 🎊</button>
+<div class="container" id="firstScreen">
+    <h2>Are you Damia? 💌</h2>
+    <button onclick="showPasscode()">Yes 💖</button>
 </div>
 
-<canvas id="stars"></canvas>
+<div class="container hidden" id="passcodeScreen">
+    <h2>Enter Passcode 🔐</h2>
+    <input type="password" id="passcodeInput" placeholder="Enter passcode">
+    <br>
+    <button onclick="checkPasscode()">Submit 💕</button>
+</div>
 
-<!-- Optional music -->
-<audio id="music" loop>
-    <source src="love.mp3" type="audio/mpeg">
-</audio>
+<div class="container hidden" id="birthdayScreen">
+    <div class="birthday-text">🎉 HAPPY BIRTHDAY DAMIA 🎂</div>
+    <p>
+        May your day be filled with love, smiles,  
+        and beautiful memories 💞  
+    </p>
+</div>
 
 <script>
-// Canvas setup
-const canvas = document.getElementById("stars");
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-// Stars
-let stars = [];
-for(let i=0;i<200;i++){
-    stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2,speed:Math.random()*0.5});
-}
-function drawStars(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle="white";
-    stars.forEach(star=>{
-        ctx.beginPath();
-        ctx.arc(star.x,star.y,star.size,0,Math.PI*2);
-        ctx.fill();
-        star.y+=star.speed;
-        if(star.y>canvas.height){star.y=0;star.x=Math.random()*canvas.width;}
-    });
-    requestAnimationFrame(drawStars);
-}
-
-// Confetti
-function launchConfetti(){
-    let pieces=[];
-    for(let i=0;i<100;i++){
-        pieces.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*6,speed:Math.random()*2+1});
+    function showPasscode() {
+        document.getElementById("firstScreen").classList.add("hidden");
+        document.getElementById("passcodeScreen").classList.remove("hidden");
     }
-    function drawConfetti(){
-        pieces.forEach(p=>{
-            ctx.fillStyle="pink";
-            ctx.fillRect(p.x,p.y,p.size,p.size);
-            p.y+=p.speed;
-            if(p.y>canvas.height)p.y=0;
-        });
-        requestAnimationFrame(drawConfetti);
+
+    function checkPasscode() {
+        var passcode = document.getElementById("passcodeInput").value;
+        if(passcode === "270212") {
+            document.getElementById("passcodeScreen").classList.add("hidden");
+            document.getElementById("birthdayScreen").classList.remove("hidden");
+        } else {
+            alert("Wrong passcode 😝");
+        }
     }
-    drawConfetti();
-}
 
-// Love emojis around text
-function spawnLoveEmojis(){
-    const text = document.querySelector("h1");
-    setInterval(()=>{
-        let love = document.createElement("div");
-        love.className="love";
-        love.innerHTML="❤️";
-        let rect = text.getBoundingClientRect();
-        love.style.left = rect.left + rect.width/2 + (Math.random()*200-100) + "px";
-        love.style.top = rect.top + (Math.random()*50-25) + "px";
-        love.style.animationDuration=(Math.random()*2+2)+"s";
-        document.body.appendChild(love);
-        setTimeout(()=>love.remove(),4000);
-    },300);
-}
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
 
-// Fireworks
-let fireworks=[];
-function createFirework(){
-    let x = Math.random()*canvas.width;
-    let y = Math.random()*canvas.height/2;
-    for(let i=0;i<30;i++){
-        fireworks.push({
-            x:x,
-            y:y,
-            dx:(Math.random()-0.5)*5,
-            dy:(Math.random()-0.5)*5,
-            color:`hsl(${Math.random()*360},100%,60%)`,
-            life:30
-        });
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
     }
-}
-function drawFireworks(){
-    fireworks.forEach((f,i)=>{
-        ctx.fillStyle=f.color;
-        ctx.beginPath();
-        ctx.arc(f.x,f.y,3,0,Math.PI*2);
-        ctx.fill();
-        f.x+=f.dx; f.y+=f.dy; f.life--;
-        if(f.life<=0) fireworks.splice(i,1);
-    });
-    requestAnimationFrame(drawFireworks);
-}
 
-// Start Celebration
-function startCelebration(){
-    const music = document.getElementById("music");
-    music.play(); // plays music if love.mp3 is in folder
-    drawStars();
-    launchConfetti();
-    spawnLoveEmojis();
-    setInterval(createFirework,800);
-    drawFireworks();
-}
+    setInterval(createHeart, 500);
 </script>
 
 </body>
